@@ -1,16 +1,18 @@
 import os
 
+# The tag speaks for the one present Uncle Rob has not shaken yet.
 TAG = (
-    "To: Uncle Ray — do not shake. Mom hid your $40 lottery ticket "
-    "inside these socks after you guessed every other gift by shaking it."
+    "To: Uncle Rob, who shook every box since 2019. "
+    "From: This one. I am socks, and I have told the others."
 )
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TAG + "\n")
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(TAG + "\n")
     print(TAG)
 
 
